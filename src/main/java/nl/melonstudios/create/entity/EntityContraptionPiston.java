@@ -366,7 +366,7 @@ public class EntityContraptionPiston extends EntityContraptionBase implements IC
 
     public void pauseContraption() {
         if (this.piston != null) {
-            //this.piston.pauseContraption();
+            this.piston.pauseContraption();
         }
     }
 }

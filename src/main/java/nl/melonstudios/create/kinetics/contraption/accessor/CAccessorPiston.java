@@ -19,74 +19,39 @@ public class CAccessorPiston implements IContraptionAccessor {
     public BlockPos getWorldPos(BlockPos localPos) {
         Vector3f vec = new Vector3f();
         this.getWorldPos(localPos, vec);
-        int extension = Math.round(entity.cachedExtension);
-        final int offsetX, offsetY, offsetZ;
-        if (entity.cachedFacing != null && extension != 0) {
-            offsetX = entity.cachedFacing.getFrontOffsetX() * extension;
-            offsetY = entity.cachedFacing.getFrontOffsetY() * extension;
-            offsetZ = entity.cachedFacing.getFrontOffsetZ() * extension;
-        } else {
-            offsetX = 0;
-            offsetY = 0;
-            offsetZ = 0;
-        }
-        return new BlockPos(vec.x + offsetX, vec.y + offsetY, vec.z + offsetZ);
+        return new BlockPos(vec.x, vec.y, vec.z);
     }
 
     @Override
     public BlockPos getWorldPos(Vector3fc localPos) {
         Vector3f vec = new Vector3f();
         this.getWorldPos(localPos, vec);
-        int extension = Math.round(entity.cachedExtension);
-        final int offsetX, offsetY, offsetZ;
-        if (entity.cachedFacing != null && extension != 0) {
-            offsetX = entity.cachedFacing.getFrontOffsetX() * extension;
-            offsetY = entity.cachedFacing.getFrontOffsetY() * extension;
-            offsetZ = entity.cachedFacing.getFrontOffsetZ() * extension;
-        } else {
-            offsetX = 0;
-            offsetY = 0;
-            offsetZ = 0;
-        }
-        return new BlockPos(vec.x + offsetX, vec.y + offsetY, vec.z + offsetZ);
+        return new BlockPos(vec.x, vec.y, vec.z);
     }
 
     @Override
     public void getWorldPos(Vector3fc localPos, Vector3f store) {
         BlockRotationHelper.rotateNormal(localPos, this.entity.cachedFacing.getAxis(), this.entity.cachedFacing.getOpposite().getHorizontalAngle(), store);
         int extension = Math.round(entity.cachedExtension);
-        final int offsetX, offsetY, offsetZ;
-        if (entity.cachedFacing != null && extension != 0) {
-            offsetX = entity.cachedFacing.getFrontOffsetX() * extension;
-            offsetY = entity.cachedFacing.getFrontOffsetY() * extension;
-            offsetZ = entity.cachedFacing.getFrontOffsetZ() * extension;
-        } else {
-            offsetX = 0;
-            offsetY = 0;
-            offsetZ = 0;
-        }
-        store.add((float) this.entity.posX + offsetX, (float) this.entity.posY + offsetY, (float) this.entity.posZ + offsetZ);
+        store.add((float) this.entity.posX + (this.entity.cachedFacing.getFrontOffsetX() * extension)
+                , (float) this.entity.posY + (this.entity.cachedFacing.getFrontOffsetY() * extension)
+                , (float) this.entity.posZ + (this.entity.cachedFacing.getFrontOffsetZ() * extension)
+        );
     }
 
     @Override
     public void getWorldPos(BlockPos localPos, Vector3f store) {
         BlockRotationHelper.rotateNormal(localPos, this.entity.cachedFacing.getAxis(), this.entity.cachedFacing.getOpposite().getHorizontalAngle(), store);
         int extension = Math.round(entity.cachedExtension);
-        final int offsetX, offsetY, offsetZ;
-        if (entity.cachedFacing != null && extension != 0) {
-            offsetX = entity.cachedFacing.getFrontOffsetX() * extension;
-            offsetY = entity.cachedFacing.getFrontOffsetY() * extension;
-            offsetZ = entity.cachedFacing.getFrontOffsetZ() * extension;
-        } else {
-            offsetX = 0;
-            offsetY = 0;
-            offsetZ = 0;
-        }
-        store.add((float) this.entity.posX + offsetX, (float) this.entity.posY + offsetY, (float) this.entity.posZ + offsetZ);
+        store.add((float) this.entity.posX + (this.entity.cachedFacing.getFrontOffsetX() * extension)
+                , (float) this.entity.posY + (this.entity.cachedFacing.getFrontOffsetY() * extension)
+                , (float) this.entity.posZ + (this.entity.cachedFacing.getFrontOffsetZ() * extension)
+        );
     }
+
     @Override
     public void getNormal(EnumFacing facing, Vector3f store) {
-        BlockRotationHelper.rotateNormal(facing.getDirectionVec(), this.entity.cachedFacing.getAxis(), this.entity.cachedFacing.getHorizontalAngle(), store);
+        BlockRotationHelper.rotateNormal(facing.getDirectionVec(), this.entity.cachedFacing.getAxis(), this.entity.cachedFacing.getOpposite().getHorizontalAngle(), store);
     }
     @Override
     public void pauseContraption() {

@@ -21,7 +21,7 @@ public class RenderContraptionBearing extends Render<EntityContraptionBearing> {
     }
 
     @Override
-    public boolean shouldRender(EntityContraptionBearing livingEntity, ICamera camera, double camX, double camY, double camZ) {
+    public boolean shouldRender(EntityContraptionBearing entity, ICamera camera, double camX, double camY, double camZ) {
         return true;
     }
 
