@@ -302,6 +302,7 @@ public class TileEntityDeployer extends TileEntityKinetic implements IContraptio
         if (world.isRemote) return;
 
         this.player.setPosition(position.x(), position.y(), position.z());
+
         ContraptionInventory inventory = contraption.getInventory();
 
         this.itemUsePosOld.set(this.itemUsePos);

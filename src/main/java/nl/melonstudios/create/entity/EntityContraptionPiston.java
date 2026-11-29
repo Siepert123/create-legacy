@@ -21,9 +21,11 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import nl.melonstudios.create.CreateLegacy;
 import nl.melonstudios.create.block.actor.BlockMechanicalPiston;
 import nl.melonstudios.create.kinetics.contraption.*;
+import nl.melonstudios.create.kinetics.contraption.accessor.CAccessorPiston;
 import nl.melonstudios.create.kinetics.contraption.accessor.IContraptionAccessor;
 import nl.melonstudios.create.tileentity.TileEntityKinetic;
 import nl.melonstudios.create.tileentity.actor.TileEntityMechanicalPiston;
+import nl.melonstudios.create.util.BlockRotationHelper;
 import org.joml.Matrix4d;
 import org.joml.Vector3f;
 
@@ -41,7 +43,7 @@ public class EntityContraptionPiston extends EntityContraptionBase implements IC
 
         this.setSize(1.0F, 1.0F);
 
-        this.contraptionAccessor = null;
+        this.contraptionAccessor = new CAccessorPiston(this);
     }
 
     public EntityContraptionPiston(TileEntityMechanicalPiston piston) {
@@ -134,6 +136,29 @@ public class EntityContraptionPiston extends EntityContraptionBase implements IC
             BlockPos anchor = this.getPosition();
             Vector3f vec = new Vector3f();
             Vector3f movement = new Vector3f();
+            for (ActorContext context : this.contraption.actors) {
+                vec.set(context.worldPos);
+                BlockRotationHelper.rotateNormal(context.pos, this.cachedFacing.getAxis(), this.cachedFacing.getOpposite().getHorizontalAngle(), context.worldPos);
+                context.worldPos.add(0.5F, 0.5F, 0.5F);
+                int oldX = context.actorWorldPos.getX();
+                int oldY = context.actorWorldPos.getY();
+                int oldZ = context.actorWorldPos.getZ();
+                context.actorWorldPos.setPos(
+                        context.worldPos.x + anchor.getX(),
+                        context.worldPos.y + anchor.getY(),
+                        context.worldPos.z + anchor.getZ()
+                );
+                movement.set(context.worldPos);
+                movement.sub(vec);
+                context.actor.contraptionTick(
+                        this.contraptionAccessor, this.world,
+                        context.worldPos, context.actorWorldPos,
+                        oldX != context.actorWorldPos.getX() ||
+                                oldY != context.actorWorldPos.getY() ||
+                                oldZ != context.actorWorldPos.getZ(),
+                        movement
+                );
+            }
         }
         if (!this.contraption.poufs.isEmpty()) {
             Matrix4d mat = TRANSFORMS.identity();
@@ -341,7 +366,7 @@ public class EntityContraptionPiston extends EntityContraptionBase implements IC
 
     public void pauseContraption() {
         if (this.piston != null) {
-            //this.piston.pauseContraption();
+            this.piston.pauseContraption();
         }
     }
 }
