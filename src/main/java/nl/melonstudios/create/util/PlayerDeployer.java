@@ -5,7 +5,7 @@ import mcp.MethodsReturnNonnullByDefault;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
+import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -78,8 +78,8 @@ public class PlayerDeployer extends EntityPlayer implements IExcludeAttachingCap
     }
 
     @Override
-    public ItemStack getHeldItem(EnumHand hand) {
-        if (hand == EnumHand.MAIN_HAND) {
+    public ItemStack getItemStackFromSlot(EntityEquipmentSlot slotIn) {
+        if (slotIn == EntityEquipmentSlot.MAINHAND) {
             return this.deployer.heldItem;
         } else {
             return ItemStack.EMPTY;
