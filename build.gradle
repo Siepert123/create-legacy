@@ -122,7 +122,7 @@ dependencies {
     //runtimeOnly fg.deobf("mezz.jei:jei_${mc_version}:${jei_version}") // JEI
     compileOnly "CraftTweaker2:CraftTweaker2-API:${crafttweaker_version}"
     //implementation "curse.maven:melonlib-${melonlib_version}" // MelonLib
-    compileOnly fg.deobf("maven.modrinth:melonlib:${melonlib_version_mr}")
+    implementation fg.deobf("maven.modrinth:melonlib:${melonlib_version_mr}")
     //runtimeOnly fg.deobf("curse.maven:ctm-${ctm_version}") // ConnectedTexturesMod (disabled in IDE)
 
     //mixins !!
