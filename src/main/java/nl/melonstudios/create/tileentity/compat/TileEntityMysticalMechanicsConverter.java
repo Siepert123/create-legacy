@@ -92,15 +92,17 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
 
     // MM IO
     public void updateMMOutput(boolean depower) {
-        if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
-            // We are broken, but not yet removed.
-            return;
-        }
         System.out.println("Trying to propagate MM energy");
-        // Wrong mode
-        if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
-            // Depower actually run when Mystical Mechanics to Create mode is used.
-            if (!depower) return;
+        // Depower actually run when Mystical Mechanics to Create mode is used.
+        if (!depower) {
+            if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
+                // We are broken, but not yet removed.
+                return;
+            }
+            // Wrong mode
+            if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
+                return;
+            }
         }
         System.out.println("Propagating MM energy");
         EnumFacing mm_facing = this.getMMSide();
@@ -127,6 +129,7 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
 
     public void breakBlock() {
         this.mechCapability.setPower(0, null);
+        this.updateMMOutput(true);
     }
 
     // MM capabilities and their NBT serialization
@@ -169,6 +172,10 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
         // Input and output on the same side
         @Override
         public boolean isInput(EnumFacing from) {
+            if (!(world.getBlockState(getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
+                // We are broken, but not yet removed.
+                return false;
+            }
             if (world.getBlockState(getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE && from == getMMSide()) {
                 return true;
             }
@@ -177,6 +184,10 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
 
         @Override
         public boolean isOutput(EnumFacing from) {
+            if (!(world.getBlockState(getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
+                // We are broken, but not yet removed.
+                return false;
+            }
             if (world.getBlockState(getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM && from == getMMSide()) {
                 return true;
             }
