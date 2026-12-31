@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create:mystical_mechanics_converter"
+    },
+    "facing=down": {
+      "model": "create:mystical_mechanics_converter"
+    },
+    "facing=north": {
+      "model": "create:mystical_mechanics_converter",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "create:mystical_mechanics_converter",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "create:mystical_mechanics_converter",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "create:mystical_mechanics_converter",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

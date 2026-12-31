@@ -148,6 +148,10 @@ dependencies {
     }
 
     runtimeOnly('zone.rong:mixinbooter:10.7')
+
+    // Mystical Mechanics integration
+    compileOnly "curse.maven:mysticalmechanics-${mysticalmechanics_version}"
+    // runtimeOnly "curse.maven:mysticalmechanics-${mysticalmechanics_version}"
 }
 
 mixin {

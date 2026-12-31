@@ -22,6 +22,8 @@ import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWall;
 import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWallAdvanced;
 import nl.melonstudios.create.tileentity.generator.*;
 import nl.melonstudios.create.tileentity.redstone.TileEntityRedstoneLinker;
+import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
+import nl.melonstudios.create.CreateLegacy;
 
 public class CommonProxy {
     public Side getSide() {
@@ -93,6 +95,10 @@ public class CommonProxy {
         this.registerTE(TileEntityFunnelWall.class, "funnel_wall");
         this.registerTE(TileEntityFunnelWallAdvanced.class, "funnel_wall_advanced");
         this.registerTE(TileEntityRedstoneLinker.class, "redstone_linker");
+        if (MysticalMechanicsCompat.ENABLED) {
+            CreateLegacy.logger.info("Mystical Mechanics found, enabling compatibility.");
+            this.registerTE(TileEntityMysticalMechanicsConverter.class, "mystical_mechanics_converter");
+        }
     }
     public void registerEntityRenderers() {}
 

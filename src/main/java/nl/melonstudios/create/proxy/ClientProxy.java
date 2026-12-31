@@ -71,6 +71,7 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void registerTileEntities() {
+        super.registerTileEntities();
         this.registerTESR(TileEntityShaft.class, "shaft", new TESRShaft());
         this.registerTESR(TileEntityCogwheel.class, "cogwheel", new TESRCogwheel());
         this.registerTESR(TileEntityGearbox.class, "gearbox", new TESRGearbox<>());
