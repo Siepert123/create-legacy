@@ -37,12 +37,14 @@ import nl.melonstudios.create.tesr.*;
 import nl.melonstudios.create.tesr.actor.*;
 import nl.melonstudios.create.tesr.funnel.TESRFunnelWallAdvanced;
 import nl.melonstudios.create.tesr.generator.*;
+import nl.melonstudios.create.tesr.compat.*;
 import nl.melonstudios.create.tileentity.*;
 import nl.melonstudios.create.tileentity.actor.*;
 import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWall;
 import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWallAdvanced;
 import nl.melonstudios.create.tileentity.generator.*;
 import nl.melonstudios.create.tileentity.redstone.TileEntityRedstoneLinker;
+import nl.melonstudios.create.tileentity.compat.*;
 import nl.melonstudios.ponder.PonderRegistry;
 
 import javax.annotation.Nullable;

@@ -18,6 +18,7 @@ import nl.melonstudios.create.block.generator.*;
 import nl.melonstudios.create.block.redstone.BlockRedstoneLatch;
 import nl.melonstudios.create.block.redstone.BlockRedstoneLinker;
 import nl.melonstudios.create.block.redstone.BlockRedstoneToggleLatch;
+import nl.melonstudios.create.block.compat.*;
 import nl.melonstudios.create.item.ItemBlockBlazeBurner;
 import nl.melonstudios.create.item.ItemBlockDepotActor;
 import nl.melonstudios.create.item.ItemBlockSail;

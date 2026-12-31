@@ -1,8 +1,9 @@
-package nl.melonstudios.create.tesr;
+package nl.melonstudios.create.tesr.compat;
 
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import nl.melonstudios.create.tileentity.TileEntityMysticalMechanicsConverter;
+import nl.melonstudios.create.tileentity.compat.TileEntityMysticalMechanicsConverter;
+import nl.melonstudios.create.tesr.TESRKineticBase;
 
 @SideOnly(Side.CLIENT)
 public class TESRMysticalMechanicsConverter extends TESRKineticBase<TileEntityMysticalMechanicsConverter> {

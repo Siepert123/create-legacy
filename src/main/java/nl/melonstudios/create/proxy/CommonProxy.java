@@ -22,6 +22,7 @@ import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWall;
 import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWallAdvanced;
 import nl.melonstudios.create.tileentity.generator.*;
 import nl.melonstudios.create.tileentity.redstone.TileEntityRedstoneLinker;
+import nl.melonstudios.create.tileentity.compat.*;
 import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
 import nl.melonstudios.create.CreateLegacy;
 
