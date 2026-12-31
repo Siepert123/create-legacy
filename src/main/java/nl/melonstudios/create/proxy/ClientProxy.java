@@ -28,6 +28,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import nl.melonstudios.create.CreateLegacy;
 import nl.melonstudios.create.block.actor.BlockGauge;
+import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
 import nl.melonstudios.create.entity.*;
 import nl.melonstudios.create.init.SoundInit;
 import nl.melonstudios.create.kinetics.FastStateRendering;
@@ -71,7 +72,6 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void registerTileEntities() {
-        super.registerTileEntities();
         this.registerTESR(TileEntityShaft.class, "shaft", new TESRShaft());
         this.registerTESR(TileEntityCogwheel.class, "cogwheel", new TESRCogwheel());
         this.registerTESR(TileEntityGearbox.class, "gearbox", new TESRGearbox<>());
@@ -111,6 +111,10 @@ public class ClientProxy extends CommonProxy {
         this.registerTESR(TileEntityFunnelWall.class, "funnel_wall", null);
         this.registerTESR(TileEntityFunnelWallAdvanced.class, "funnel_wall_advanced", new TESRFunnelWallAdvanced());
         this.registerTESR(TileEntityRedstoneLinker.class, "redstone_linker", null);
+        if (MysticalMechanicsCompat.ENABLED) {
+            CreateLegacy.logger.info("Mystical Mechanics found, enabling compatibility.");
+            this.registerTESR(TileEntityMysticalMechanicsConverter.class, "mystical_mechanics_converter", new TESRMysticalMechanicsConverter());
+        }
     }
 
     @Override

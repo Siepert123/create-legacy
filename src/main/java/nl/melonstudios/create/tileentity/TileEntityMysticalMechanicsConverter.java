@@ -22,6 +22,11 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKinetic {
         super();
         this.mechCapability = new OutputMechCapability();
     }
+    // Render
+    @SideOnly(Side.CLIENT)
+    public EnumFacing getRenderFacing() {
+        return this.getState().getValue(BlockStateProperties.FACING);
+    }
     // Create IO
     @SideOnly(Side.CLIENT)
     public EnumFacing.Axis getRenderAxis() {
