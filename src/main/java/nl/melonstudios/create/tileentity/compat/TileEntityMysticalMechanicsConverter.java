@@ -84,7 +84,8 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
         if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
             System.out.println(this.mechCapability.getPower(this.getMMSide()));
             System.out.println("Generating from MM power "+this.mechCapability.getPower(this.getMMSide()));
-            return (float) this.mechCapability.getPower(this.getMMSide()) * 2;
+            return 0.0F;
+            // return (float) this.mechCapability.getPower(this.getMMSide()) * 2;
         } else {
             return 0.0F;
         }
@@ -129,7 +130,9 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
 
     public void breakBlock() {
         this.mechCapability.setPower(0, null);
-        this.updateMMOutput(true);
+        if (this.hasPoweredMM) {
+            this.updateMMOutput(true);
+        }
     }
 
     // MM capabilities and their NBT serialization
