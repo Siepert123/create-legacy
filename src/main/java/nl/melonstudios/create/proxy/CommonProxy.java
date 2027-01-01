@@ -2,6 +2,7 @@ package nl.melonstudios.create.proxy;
 
 import com.melonstudios.melonlib.recipe.RecipeRegistry;
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -34,16 +35,28 @@ public class CommonProxy {
     protected static ResourceLocation create(String path) {
         return new ResourceLocation("create", path);
     }
-    public void setItemModel(Item item, int meta, String file) {}
+    public void setItemModel(Item item, int meta, ModelResourceLocation mrloc) {}
+    public void setItemModel(Item item, int meta, String file) {
+        this.setItemModel(item, meta,
+            new ModelResourceLocation(new ResourceLocation("create", file), "inventory"));
+    }
+    public void setItemModel(Item item, ModelResourceLocation mrloc) {
+        this.setItemModel(item, 0, mrloc);
+    }
     public void setItemModel(Item item, String file) {
         this.setItemModel(item, 0, file);
     }
     public void setItemModel(Item item) {
         this.setItemModel(item, item.getRegistryName().getResourcePath());
     }
-
+    public void setItemModel(Block item, int meta, ModelResourceLocation mrloc) {
+        this.setItemModel(Item.getItemFromBlock(item), meta, mrloc);
+    }
     public void setItemModel(Block item, int meta, String file) {
         this.setItemModel(Item.getItemFromBlock(item), meta, file);
+    }
+    public void setItemModel(Block item, ModelResourceLocation mrloc) {
+        this.setItemModel(Item.getItemFromBlock(item), mrloc);
     }
     public void setItemModel(Block item, String file) {
         this.setItemModel(Item.getItemFromBlock(item), file);

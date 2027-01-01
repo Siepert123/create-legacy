@@ -62,9 +62,8 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public void setItemModel(Item item, int meta, String file) {
-        ModelLoader.setCustomModelResourceLocation(item, meta,
-                new ModelResourceLocation(new ResourceLocation("create", file), "inventory"));
+    public void setItemModel(Item item, int meta, ModelResourceLocation mrloc) {
+        ModelLoader.setCustomModelResourceLocation(item, meta, mrloc);
     }
 
     @Override
