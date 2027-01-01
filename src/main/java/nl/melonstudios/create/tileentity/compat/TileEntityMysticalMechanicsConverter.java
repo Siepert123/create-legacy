@@ -17,8 +17,6 @@ import javax.annotation.Nullable;
 
 import static mysticalmechanics.api.MysticalMechanicsAPI.MECH_CAPABILITY;
 
-// BUG: Depower axle powered by MM when broken with no power bu C2MM direwction. Sometimes.
-// BUG: Create side not depowered on direction change.
 public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGeneratorBase {
     private IMechCapability mechCapability;
     private boolean hasPoweredMM = false;
@@ -56,11 +54,16 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
             // We are broken, but not yet removed.
             return;
         }
-        this.markDirty();
         super.tick();
         if (this.world == null || this.world.isRemote) return;
         if (this.old_dir != this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION)) {
             this.updateGeneratedRotation();
+            // It seems like updateGeneratedRotation could run for enough time,
+            // to make make block broken in-between of these two calls.
+            if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
+                // We are broken, but not yet removed.
+                return;
+            }
             if (this.old_dir == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM) {
                 this.reactivateSource = true;
             }
@@ -128,8 +131,11 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
                 System.out.println("Depowering MM inputs.");
                 mech.setPower(0.0F, mm_facing);
             } else {
-                // Probably create updates us, as we are connected to input - power it.
-                mech.setPower(this.mechCapability.getPower(this.getCreateSide()), mm_facing);
+                if (mech.getPower(mm_facing) < this.mechCapability.getPower(this.getCreateSide()) ) {
+                    // Probably create updates us, as we are connected to input - power it.
+                    // Also, skip this if it would lead to less power.
+                    mech.setPower(this.mechCapability.getPower(this.getCreateSide()), mm_facing);
+                }
             }
         }
     }
