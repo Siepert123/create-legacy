@@ -48,7 +48,7 @@ minecraft {
             property 'forge.logging.console.level', 'debug'
 
             //load my coremod pretty please
-            property 'fml.coreMods.load', 'nl.melonstudios.create.asm.CreateLegacyCoreMod'
+            property 'fml.coreMods.load', "${coremod_plugin_class_name}"
         }
 
         server {
@@ -59,7 +59,7 @@ minecraft {
             // Recommended logging level for the console
             property 'forge.logging.console.level', 'debug'
 
-            property 'fml.coreMods.load', 'nl.melonstudios.create.asm.CreateLegacyCoreMod'
+            property 'fml.coreMods.load', "${coremod_plugin_class_name}"
         }
     }
 }
@@ -120,9 +120,12 @@ dependencies {
 
     compileOnly fg.deobf("mezz.jei:jei_${mc_version}:${jei_version}:api") // JEI
     //runtimeOnly fg.deobf("mezz.jei:jei_${mc_version}:${jei_version}") // JEI
+
     compileOnly "CraftTweaker2:CraftTweaker2-API:${crafttweaker_version}"
+
     //implementation "curse.maven:melonlib-${melonlib_version}" // MelonLib
     implementation fg.deobf("maven.modrinth:melonlib:${melonlib_version_mr}")
+
     //runtimeOnly fg.deobf("curse.maven:ctm-${ctm_version}") // ConnectedTexturesMod (disabled in IDE)
 
     //mixins !!
@@ -151,7 +154,7 @@ dependencies {
 
     // Mystical Mechanics integration
     compileOnly "curse.maven:mysticalmechanics-${mysticalmechanics_version}"
-    // runtimeOnly "curse.maven:mysticalmechanics-${mysticalmechanics_version}"
+    runtimeOnly "curse.maven:mysticalmechanics-${mysticalmechanics_version}"
 }
 
 mixin {
@@ -163,7 +166,7 @@ mixin {
 jar {
     manifest {
         attributes "ForceLoadAsMod": true
-        attributes "FMLCorePlugin": "nl.melonstudios.create.asm.CreateLegacyCoreMod"
+        attributes "FMLCorePlugin": "${coremod_plugin_class_name}"
         attributes "FMLCorePluginContainsMod": true
         attributes "FMLCorePluginContainsFMLMod": true
         //attributes ([
