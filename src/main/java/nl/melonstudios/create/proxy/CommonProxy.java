@@ -2,6 +2,7 @@ package nl.melonstudios.create.proxy;
 
 import com.melonstudios.melonlib.recipe.RecipeRegistry;
 import net.minecraft.block.Block;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -22,6 +23,9 @@ import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWall;
 import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWallAdvanced;
 import nl.melonstudios.create.tileentity.generator.*;
 import nl.melonstudios.create.tileentity.redstone.TileEntityRedstoneLinker;
+import nl.melonstudios.create.tileentity.compat.*;
+import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
+import nl.melonstudios.create.CreateLegacy;
 
 public class CommonProxy {
     public Side getSide() {
@@ -31,16 +35,28 @@ public class CommonProxy {
     protected static ResourceLocation create(String path) {
         return new ResourceLocation("create", path);
     }
-    public void setItemModel(Item item, int meta, String file) {}
+    public void setItemModel(Item item, int meta, ModelResourceLocation mrloc) {}
+    public void setItemModel(Item item, int meta, String file) {
+        this.setItemModel(item, meta,
+            new ModelResourceLocation(new ResourceLocation("create", file), "inventory"));
+    }
+    public void setItemModel(Item item, ModelResourceLocation mrloc) {
+        this.setItemModel(item, 0, mrloc);
+    }
     public void setItemModel(Item item, String file) {
         this.setItemModel(item, 0, file);
     }
     public void setItemModel(Item item) {
         this.setItemModel(item, item.getRegistryName().getResourcePath());
     }
-
+    public void setItemModel(Block item, int meta, ModelResourceLocation mrloc) {
+        this.setItemModel(Item.getItemFromBlock(item), meta, mrloc);
+    }
     public void setItemModel(Block item, int meta, String file) {
         this.setItemModel(Item.getItemFromBlock(item), meta, file);
+    }
+    public void setItemModel(Block item, ModelResourceLocation mrloc) {
+        this.setItemModel(Item.getItemFromBlock(item), mrloc);
     }
     public void setItemModel(Block item, String file) {
         this.setItemModel(Item.getItemFromBlock(item), file);
@@ -93,6 +109,10 @@ public class CommonProxy {
         this.registerTE(TileEntityFunnelWall.class, "funnel_wall");
         this.registerTE(TileEntityFunnelWallAdvanced.class, "funnel_wall_advanced");
         this.registerTE(TileEntityRedstoneLinker.class, "redstone_linker");
+        if (MysticalMechanicsCompat.ENABLED) {
+            CreateLegacy.logger.info("Mystical Mechanics found, enabling compatibility.");
+            this.registerTE(TileEntityMysticalMechanicsConverter.class, "mystical_mechanics_converter");
+        }
     }
     public void registerEntityRenderers() {}
 

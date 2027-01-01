@@ -1,0 +1,125 @@
+{
+  "forge_marker": 1,
+  "defaults": {
+    "model": "create:mystical_mechanics_converter/base"
+  },
+  "variants": {
+    "direction=c2mm,facing=up": {
+      "model": "create:mystical_mechanics_converter/base",
+      "x": 90,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm",
+          "y": 180
+        }
+      }
+    },
+    "direction=mm2c,facing=up": {
+      "model": "create:mystical_mechanics_converter/base",
+      "x": 90,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/mm2c",
+          "y": 180
+        }
+      }
+    },
+    "direction=c2mm,facing=down": {
+      "model": "create:mystical_mechanics_converter/base",
+      "x": 270,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm",
+          "y": 180
+        }
+      }
+    },
+    "direction=mm2c,facing=down": {
+      "model": "create:mystical_mechanics_converter/base",
+      "x": 270,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/mm2c",
+          "y": 180
+        }
+      }
+    },
+    "direction=c2mm,facing=north": {
+      "model": "create:mystical_mechanics_converter/base",
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "direction=mm2c,facing=north": {
+      "model": "create:mystical_mechanics_converter/base",
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/mm2c"
+        }
+      }
+    },
+    "direction=c2mm,facing=south": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 180,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "direction=mm2c,facing=south": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 180,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/mm2c"
+        }
+      }
+    },
+    "direction=c2mm,facing=east": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 90,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "direction=mm2c,facing=east": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 90,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/mm2c"
+        }
+      }
+    },
+    "direction=c2mm,facing=west": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 270,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/c2mm"
+        }
+      }
+    },
+    "direction=mm2c,facing=west": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 270,
+      "submodel": {
+        "control": {
+          "model": "create:mystical_mechanics_converter/mm2c"
+        }
+      }
+    },
+    "inventory": {
+      "model": "create:mystical_mechanics_converter/base",
+      "y": 90,
+      "submodel": {
+        "control": { "model": "create:mystical_mechanics_converter/c2mm" }
+      }
+    }
+  }
+}

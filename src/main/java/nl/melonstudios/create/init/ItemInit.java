@@ -1,9 +1,11 @@
 package nl.melonstudios.create.init;
 
 import mcp.MethodsReturnNonnullByDefault;
+import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.*;
+import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import nl.melonstudios.create.CreateLegacy;
@@ -12,6 +14,7 @@ import nl.melonstudios.create.block.deco.BlockFramedGlass;
 import nl.melonstudios.create.block.deco.BlockWindowIron;
 import nl.melonstudios.create.block.deco.BlockWindowWood;
 import nl.melonstudios.create.block.state.EnumOrestoneVariant;
+import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
 import nl.melonstudios.create.item.*;
 import nl.melonstudios.create.util.FunnelSets;
 import nl.melonstudios.create.util.ModTabs;
@@ -171,6 +174,11 @@ public final class ItemInit {
             CreateLegacy.proxy.setItemModel(BlockInit.ORESTONE_BRICKS_FANCY, i ,"orestone/bricks_fancy/" + type);
             CreateLegacy.proxy.setItemModel(BlockInit.ORESTONE_LAYERED, i, "orestone/layered/" + type);
             CreateLegacy.proxy.setItemModel(BlockInit.ORESTONE_PILLAR_Y, i, "orestone/pillar/" + type);
+        }
+
+        if (MysticalMechanicsCompat.ENABLED) {
+            CreateLegacy.proxy.setItemModel(BlockInit.MYSTICAL_MECHANICS_CONVERTER.get(),
+                new ModelResourceLocation(BlockInit.MYSTICAL_MECHANICS_CONVERTER.get().getRegistryName(), "inventory"));
         }
     }
 

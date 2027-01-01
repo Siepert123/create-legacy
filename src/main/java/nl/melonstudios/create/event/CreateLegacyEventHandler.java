@@ -43,6 +43,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import nl.melonstudios.create.CreateLegacy;
 import nl.melonstudios.create.cfg.ClientConfig;
 import nl.melonstudios.create.cfg.CommonConfig;
+import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
 import nl.melonstudios.create.entity.*;
 import nl.melonstudios.create.extensions.IExtensionWorld;
 import nl.melonstudios.create.init.BlockInit;
@@ -189,6 +190,11 @@ public class CreateLegacyEventHandler {
         event.registerStress(BlockInit.SAW, 4.0F);
         event.registerStress(BlockInit.DEPLOYER, 4.0F);
         event.registerStress(BlockInit.MILLSTONE, 4.0F);
+        if (MysticalMechanicsCompat.ENABLED) {
+            // Lets say it is more efficient than water wheel, but less efficient
+            // than a direct engine.
+            event.registerCapacity(BlockInit.MYSTICAL_MECHANICS_CONVERTER.get() , 32.0F);
+        }
     }
 
     private static final ItemStack goggles = new ItemStack(ItemInit.GOGGLES);

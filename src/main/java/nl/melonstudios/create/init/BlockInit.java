@@ -18,13 +18,16 @@ import nl.melonstudios.create.block.generator.*;
 import nl.melonstudios.create.block.redstone.BlockRedstoneLatch;
 import nl.melonstudios.create.block.redstone.BlockRedstoneLinker;
 import nl.melonstudios.create.block.redstone.BlockRedstoneToggleLatch;
+import nl.melonstudios.create.block.compat.*;
 import nl.melonstudios.create.item.ItemBlockBlazeBurner;
 import nl.melonstudios.create.item.ItemBlockDepotActor;
 import nl.melonstudios.create.item.ItemBlockSail;
+import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Function;
 
 public final class BlockInit {
@@ -232,6 +235,15 @@ public final class BlockInit {
     public static final BlockOrestonePillar ORESTONE_PILLAR_Z = registerBlock(new BlockOrestonePillar(EnumFacing.Axis.Z));
     //endregion
 
+    //region Mystical Mechanics Compat
+    public static Optional<Block> MYSTICAL_MECHANICS_CONVERTER = Optional.empty();
+    static {
+        if (MysticalMechanicsCompat.ENABLED) {
+            MYSTICAL_MECHANICS_CONVERTER = Optional.of(registerBlockWithItem(new BlockMysticalMechanicsConverter(Material.ROCK, MapColor.STONE)));
+        }
+    }
+    //endregion
+
     private static <T extends Block> T registerBlock(T block) {
         BLOCKS.add(block);
         return block;
@@ -258,3 +270,4 @@ public final class BlockInit {
         CreateLegacy.proxy.registerTileEntities();
     }
 }
+ /* vim: set foldmethod=marker foldmarker=//region,//endregion : */

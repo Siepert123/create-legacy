@@ -28,6 +28,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import nl.melonstudios.create.CreateLegacy;
 import nl.melonstudios.create.block.actor.BlockGauge;
+import nl.melonstudios.create.compat.mysticalmechanics.MysticalMechanicsCompat;
 import nl.melonstudios.create.entity.*;
 import nl.melonstudios.create.init.SoundInit;
 import nl.melonstudios.create.kinetics.FastStateRendering;
@@ -36,12 +37,14 @@ import nl.melonstudios.create.tesr.*;
 import nl.melonstudios.create.tesr.actor.*;
 import nl.melonstudios.create.tesr.funnel.TESRFunnelWallAdvanced;
 import nl.melonstudios.create.tesr.generator.*;
+import nl.melonstudios.create.tesr.compat.*;
 import nl.melonstudios.create.tileentity.*;
 import nl.melonstudios.create.tileentity.actor.*;
 import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWall;
 import nl.melonstudios.create.tileentity.funnel.TileEntityFunnelWallAdvanced;
 import nl.melonstudios.create.tileentity.generator.*;
 import nl.melonstudios.create.tileentity.redstone.TileEntityRedstoneLinker;
+import nl.melonstudios.create.tileentity.compat.*;
 import nl.melonstudios.ponder.PonderRegistry;
 
 import javax.annotation.Nullable;
@@ -59,9 +62,8 @@ public class ClientProxy extends CommonProxy {
     }
 
     @Override
-    public void setItemModel(Item item, int meta, String file) {
-        ModelLoader.setCustomModelResourceLocation(item, meta,
-                new ModelResourceLocation(new ResourceLocation("create", file), "inventory"));
+    public void setItemModel(Item item, int meta, ModelResourceLocation mrloc) {
+        ModelLoader.setCustomModelResourceLocation(item, meta, mrloc);
     }
 
     @Override
@@ -110,6 +112,10 @@ public class ClientProxy extends CommonProxy {
         this.registerTESR(TileEntityFunnelWall.class, "funnel_wall", null);
         this.registerTESR(TileEntityFunnelWallAdvanced.class, "funnel_wall_advanced", new TESRFunnelWallAdvanced());
         this.registerTESR(TileEntityRedstoneLinker.class, "redstone_linker", null);
+        if (MysticalMechanicsCompat.ENABLED) {
+            CreateLegacy.logger.info("Mystical Mechanics found, enabling compatibility.");
+            this.registerTESR(TileEntityMysticalMechanicsConverter.class, "mystical_mechanics_converter", new TESRMysticalMechanicsConverter());
+        }
     }
 
     @Override
