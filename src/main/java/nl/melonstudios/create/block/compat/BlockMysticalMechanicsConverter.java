@@ -109,14 +109,14 @@ public class BlockMysticalMechanicsConverter extends BlockKineticDirectionalBase
         return state.getValue(FACING).getAxis();
     }
 
-    // public void neighborChanged(IBlockState state, World world, BlockPos pos, Block blockIn, BlockPos fromPos) {
-    //     // TODO: This is probably not necessary. `tick` scans on MM changes on its own.
-    //     // If neighbor changed, then mystical mechanics has some movement
-    //     super.neighborChanged(state, world, pos, blockIn, fromPos);
-    //     // Push that movement into TE
-    //     TileEntityMysticalMechanicsConverter te = (TileEntityMysticalMechanicsConverter) world.getTileEntity(pos);
-    //     te.updateMMOutput(false);
-    // }
+    public void neighborChanged(IBlockState state, World world, BlockPos pos, Block blockIn, BlockPos fromPos) {
+        // TODO: This is probably not necessary. `tick` scans on MM changes on its own.
+        // If neighbor changed, then mystical mechanics has some movement
+        super.neighborChanged(state, world, pos, blockIn, fromPos);
+        // Push that movement into TE
+        TileEntityMysticalMechanicsConverter te = (TileEntityMysticalMechanicsConverter) world.getTileEntity(pos);
+        te.updateMMOutput(false);
+    }
 
     // Notify TE in case block is broken before removing it
     @Override

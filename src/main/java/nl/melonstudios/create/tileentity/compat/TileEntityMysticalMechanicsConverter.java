@@ -17,9 +17,12 @@ import javax.annotation.Nullable;
 
 import static mysticalmechanics.api.MysticalMechanicsAPI.MECH_CAPABILITY;
 
+// BUG: Depower axle powered by MM when broken with no power bu C2MM direwction. Sometimes.
+// BUG: Create side not depowered on direction change.
 public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGeneratorBase {
     private IMechCapability mechCapability;
     private boolean hasPoweredMM = false;
+    private BlockMysticalMechanicsConverter.Direction old_dir = BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM;
 
     // Constructor
     public TileEntityMysticalMechanicsConverter() {
@@ -55,17 +58,22 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
         }
         this.markDirty();
         super.tick();
-        if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM
-                && this.getSpeed() > 0) {
-            if (this.world == null || this.world.isRemote) return;
-            this.hasPoweredMM = true;
+        if (this.world == null || this.world.isRemote) return;
+        if (this.old_dir != this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION)) {
+            this.updateGeneratedRotation();
+            if (this.old_dir == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM) {
+                this.reactivateSource = true;
+            }
+            this.old_dir = this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION);
+        }
+        if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.CREATE_TO_MM) {
+            this.hasPoweredMM = this.getSpeed() != 0;
             // Here we want create facing.
             // NOTE: Create operate on rotation direction and its speed.
             // Mystical Mechanics operates on power, and somehow calculates speed from it.
-            // It seems like this should get speed to be roughly right.
-            float new_power = Math.abs(this.getSpeed()) / 2;
-            // System.out.println("Adding power to MM side (" + new_power + ")");
+            float new_power = Math.abs(this.getSpeed());
             this.mechCapability.setPower(new_power, this.getCreateSide());
+            // System.out.println("Adding power to MM side (" + new_power + ")");
         } else if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
             if (this.hasPoweredMM) {
                 this.updateMMOutput(true);
@@ -82,10 +90,8 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
             return 0.0F;
         }
         if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
-            System.out.println(this.mechCapability.getPower(this.getMMSide()));
-            System.out.println("Generating from MM power "+this.mechCapability.getPower(this.getMMSide()));
-            return 0.0F;
-            // return (float) this.mechCapability.getPower(this.getMMSide()) * 2;
+            // System.out.println("Generating from MM power "+this.mechCapability.getPower(this.getMMSide()));
+            return (float) this.mechCapability.getPower(this.getMMSide());
         } else {
             return 0.0F;
         }
@@ -93,15 +99,15 @@ public class TileEntityMysticalMechanicsConverter extends TileEntityKineticGener
 
     // MM IO
     public void updateMMOutput(boolean depower) {
-        System.out.println("Trying to propagate MM energy");
         // Depower actually run when Mystical Mechanics to Create mode is used.
         if (!depower) {
             if (!(this.world.getBlockState(this.getPos()).getBlock() instanceof BlockMysticalMechanicsConverter)) {
                 // We are broken, but not yet removed.
                 return;
             }
-            // Wrong mode
+            // Wrong mode. But we may as well try to update motor power
             if (this.world.getBlockState(this.getPos()).getValue(BlockMysticalMechanicsConverter.DIRECTION) == BlockMysticalMechanicsConverter.Direction.MM_TO_CREATE) {
+                this.updateGeneratedRotation();
                 return;
             }
         }
